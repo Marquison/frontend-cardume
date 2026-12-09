@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+/* Identidade visual Cardume Events Hub (logo e slide de capa) */
+@theme {
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fredoka", "Nunito", ui-sans-serif, sans-serif;
+  --font-hand: "Caveat", "Nunito", cursive;
+  --color-navy: #0a2545;
+  --color-ocean: #1a3e5c;
+  --color-brand: #2fa8ed;
+  --color-brand-dark: #1b8ad0;
+  --color-sky: #7dc7e2;
+  --color-teal: #0f6c61;
+  --color-brand-soft: #e6f4fc;
+  --color-purple: #6d4fc2;
+  --color-purple-dark: #4b3191;
+  --color-lavender: #b9a5f0;
+  --color-lilac: #f1ecfd;
+  --color-abyss: #22164a;
+  --color-surface: #f6f5fc;
+  --color-surface-2: #ebe7f8;
+}
+
+body {
+  @apply bg-surface font-sans text-navy antialiased;
+}
+
+/* Títulos e botões em Fredoka (arredondada), texto corrido em Nunito */
+h1, h2, h3, h4, button, .font-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+h1, h2 {
+  letter-spacing: 0.01em;
+}
+
+/* Fundo do mar: gradiente do azul-marinho ao roxo profundo */
+.bg-deep {
+  background: radial-gradient(120% 90% at 15% 0%, #1a3e5c 0%, transparent 55%), linear-gradient(160deg, #0a2545 0%, #1b1d55 55%, #2d1a63 100%);
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+.sway { transform-origin: bottom center; animation: sway 6s ease-in-out infinite; }
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.bob { animation: bob 5s ease-in-out infinite; }
+
+@keyframes rise {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: .8; }
+  100% { transform: translateY(-140px); opacity: 0; }
+}
+.rise { animation: rise 7s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sway, .bob, .rise { animation: none; }
+}
+
+/* Sublinhado em onda (cor vem do background do elemento) */
+.wave {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6'%3E%3Cpath d='M0 3 Q3 0 6 3 T12 3' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x 0 0 / 12px 6px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6'%3E%3Cpath d='M0 3 Q3 0 6 3 T12 3' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x 0 0 / 12px 6px;
+}
+@keyframes wave-flow {
+  to { -webkit-mask-position: 12px 0; mask-position: 12px 0; }
+}
+.group:hover .wave { animation: wave-flow 0.6s linear infinite; }
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-6deg); }
+  75% { transform: rotate(6deg); }
+}
+.group:hover .wiggle { animation: wiggle 0.5s ease-in-out 2; }
