@@ -41,6 +41,7 @@ export interface CardumeEvent {
 export type Screen =
   | { name: 'login' }
   | { name: 'home' }
+  | { name: 'calendar' }
   | { name: 'detail'; id: string }
   | { name: 'form'; id?: string }
   | { name: 'moderation' }

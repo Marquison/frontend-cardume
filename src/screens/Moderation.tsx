@@ -38,8 +38,8 @@ export function Moderation() {
 
       <div className="mb-8 flex gap-2 border-b border-slate-200">
         {(['pendentes', 'historico'] as const).map((t) => (
-          <button key={t} onClick={() => setTab(t)} className={`-mb-px border-b-2 px-4 py-2 text-sm font-semibold ${tab === t ? 'border-purple text-purple-dark' : 'border-transparent text-slate-500 hover:text-navy'}`}>
-            {t === 'pendentes' ? `pendentes(${pending.length})` : 'Histórico'}
+          <button key={t} onClick={() => setTab(t)} className={`-mb-px border-b-2 px-4 py-2 text-sm font-medium transition-colors ${tab === t ? 'border-aquario-light text-aquario' : 'border-transparent text-slate-500 hover:text-slate-900'}`}>
+            {t === 'pendentes' ? `Pendentes (${pending.length})` : 'Histórico'}
           </button>
         ))}
       </div>
@@ -52,18 +52,18 @@ export function Moderation() {
           {list.map((e) => {
             const g = groups.find((x) => x.id === e.groupId)
             return (
-              <Card key={e.id} className="bg-white">
+              <Card key={e.id}>
                 <div className="flex items-start gap-6">
-                  <div className={`flex h-20 w-20 shrink-0 flex-col items-center rounded-lg justify-center text-white ${CATEGORY_COLOR[e.category].bg}`}>
-                    <span className="text-[10px] font-bold tracking-widest opacity-90">{monthShort(e.start)}</span>
-                    <span className="text-3xl font-extrabold leading-none">{dayNum(e.start)}</span>
+                  <div className={`flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-lg text-white ${CATEGORY_COLOR[e.category].bg}`}>
+                    <span className="text-[10px] font-semibold tracking-widest opacity-90">{monthShort(e.start)}</span>
+                    <span className="text-3xl font-bold leading-none">{dayNum(e.start)}</span>
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="mb-1 flex items-center gap-2">
-                      <span className="text-xs font-bold uppercase tracking-wider text-brand-dark">{g?.name}</span>
+                      <span className="text-xs font-semibold uppercase tracking-wider text-aquario-light">{g?.name}</span>
                       <StatusBadge status={e.status} />
                     </div>
-                    <button onClick={() => go({ name: 'detail', id: e.id })} className="text-left text-lg font-bold hover:text-brand-dark">
+                    <button onClick={() => go({ name: 'detail', id: e.id })} className="text-left text-lg font-semibold text-slate-900 hover:text-aquario-light">
                       {e.title}
                     </button>
                     <p className="mt-1 text-sm text-slate-500">
@@ -88,7 +88,7 @@ export function Moderation() {
       )}
 
       {rejecting && (
-        <Modal title="MOTIVO DA REJEIÇÃO" onClose={() => setRejecting(null)}>
+        <Modal title="Motivo da rejeição" onClose={() => setRejecting(null)}>
           <p className="mb-3 text-sm text-slate-600">
             “{rejecting.title}” — a justificativa será enviada ao autor da proposta.
           </p>
@@ -110,7 +110,7 @@ export function Moderation() {
               Cancelar
             </Button>
             <Button variant="danger" onClick={confirmReject}>
-              ENVIAR
+              Enviar
             </Button>
           </div>
         </Modal>

@@ -84,7 +84,7 @@ export function EventForm({ id }: { id?: string }) {
 
   return (
     <>
-      <button onClick={() => go(editing ? { name: 'detail', id: editing.id } : { name: 'home' })} className="mb-6 text-sm font-medium text-slate-500 hover:text-brand-dark">
+      <button onClick={() => go(editing ? { name: 'detail', id: editing.id } : { name: 'home' })} className="mb-6 text-sm font-medium text-slate-500 hover:text-aquario-light">
         ← Voltar
       </button>
       <PageHeader
@@ -99,7 +99,7 @@ export function EventForm({ id }: { id?: string }) {
         }
       />
 
-      <Card className="max-w-3xl space-y-7 bg-white p-8">
+      <Card className="max-w-3xl space-y-7 p-8">
         <Field label="Título" required>
           <input className={inputCls} value={f.title} onChange={(e) => set('title', e.target.value)} placeholder="Ex.: Introdução a Machine Learning" />
           {err('title')}

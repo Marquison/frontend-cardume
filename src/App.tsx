@@ -1,4 +1,5 @@
-import { Layout } from './components/Layout'
+import { Layout, Toasts } from './components/Layout'
+import { Calendar } from './screens/Calendar'
 import { Detail } from './screens/Detail'
 import { EventForm } from './screens/EventForm'
 import { Groups } from './screens/Groups'
@@ -20,6 +21,7 @@ function Router() {
     base.name === 'moderation' && role !== 'aluno' ? <Moderation /> // RBAC (RNF02)
     : base.name === 'groups' && role === 'admin' ? <Groups />
     : base.name === 'form' ? <EventForm key={base.id ?? 'new'} id={base.id} />
+    : base.name === 'calendar' ? <Calendar />
     : base.name === 'mine' ? <Mine />
     : base.name === 'preferences' ? <Preferences />
     : <Home />
@@ -36,6 +38,7 @@ export default function App() {
   return (
     <StoreProvider>
       <Router />
+      <Toasts />
     </StoreProvider>
   )
 }
