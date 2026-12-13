@@ -15,7 +15,7 @@ Abra o endereço mostrado no terminal (normalmente `http://localhost:5173`). Par
 
 ## Perfis de demonstração
 
-Na tela de login, use os cartões de acesso rápido:
+No sistema real o Cardume é uma aba do Aquário e o usuário já chega autenticado pelo login do Aquário (RNF01). Por isso o protótipo não tem formulário de login: a primeira tela só serve para escolher o perfil da apresentação.
 
 | Perfil | O que pode fazer |
 |---|---|
@@ -23,14 +23,15 @@ Na tela de login, use os cartões de acesso rápido:
 | Gestor do grupo (Wesley) | tudo do aluno + moderar propostas da CortechX e da TAIL |
 | Admin do Aquário | tudo + cadastrar grupos e vincular gestores |
 
-Fluxo sugerido para apresentar: entre como Aluno, envie uma proposta, saia e entre como Gestor para aprová-la ou rejeitá-la em **Moderação**.
+Fluxo sugerido para apresentar: entre como Aluno, envie uma proposta, clique em **Trocar perfil** e entre como Gestor para aprová-la ou rejeitá-la em **Moderação**.
 
 ## Telas e requisitos
 
 | Tela | Requisitos |
 |---|---|
-| Login (padrão do Aquário) | RNF01 |
+| Escolha de perfil (só para a demonstração; o login é o do Aquário) | RNF01 |
 | Eventos: busca, filtros (a partir de uma data, tipo, grupo), Próximos / Encerrados | RF01, RF02, RF13, RN01, RN07 |
+| Calendário: mês inteiro, adesivo nos dias com eventos, modal com os eventos do dia | RF01, RN01 |
 | Detalhe do evento (modal): interesse, inscrição externa com aviso, editar / cancelar | RF03, RF06, RF07, RF11, RF12, RNF07, RN03, RN04 |
 | Nova proposta / editar evento | RF04, RF11, RN02, RN06 |
 | Moderação: pendentes / histórico, aprovar, rejeitar com motivo | RF05, RNF02 |
@@ -40,7 +41,7 @@ Fluxo sugerido para apresentar: entre como Aluno, envie uma proposta, saia e ent
 
 ## Stack
 
-React 19 + TypeScript + Vite + Tailwind CSS v4. Fontes Fredoka, Nunito e Caveat via `@fontsource`.
+React 19 + TypeScript + Vite + Tailwind CSS v4. Identidade visual do [Aquário UFPB](https://www.aquarioufpb.com/): fonte Outfit (via `@fontsource`), azul-marinho `#0e3a6c` e tons de azul-céu, definidos em `src/index.css`.
 
 Os personagens em `src/assets/mascots/` foram extraídos do desenho de stakeholders feito pela equipe no Marco II.
 

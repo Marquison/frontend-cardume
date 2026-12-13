@@ -1,80 +1,67 @@
 @import "tailwindcss";
 
-/* Identidade visual Cardume Events Hub (logo e slide de capa) */
+/* Identidade visual do Aquário UFPB (aquarioufpb.com): fonte Outfit, azul-marinho e tons de azul-céu */
 @theme {
-  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Fredoka", "Nunito", ui-sans-serif, sans-serif;
-  --font-hand: "Caveat", "Nunito", cursive;
-  --color-navy: #0a2545;
-  --color-ocean: #1a3e5c;
-  --color-brand: #2fa8ed;
-  --color-brand-dark: #1b8ad0;
-  --color-sky: #7dc7e2;
-  --color-teal: #0f6c61;
-  --color-brand-soft: #e6f4fc;
-  --color-purple: #6d4fc2;
-  --color-purple-dark: #4b3191;
-  --color-lavender: #b9a5f0;
-  --color-lilac: #f1ecfd;
-  --color-abyss: #22164a;
-  --color-surface: #f6f5fc;
-  --color-surface-2: #ebe7f8;
+  --font-sans: "Outfit", system-ui, -apple-system, sans-serif;
+  --color-aquario: #0e3a6c; /* --aquario-primary do site: hsl(212 77% 24%) */
+  --color-aquario-dark: #0a2c54;
+  --color-aquario-light: #4a76b8; /* azul do logo */
+  --color-aquario-mist: #e5f6ff;
+  --color-aquario-foam: #c8e6fa;
+
+  /* Paleta pastel própria dos status (fora das cores padrão do Tailwind) */
+  --color-lilas-50: #f5f1fb;   /* pendente: lilás de anêmona */
+  --color-lilas-100: #eae2f6;
+  --color-lilas-200: #d6c8ee;
+  --color-lilas-600: #7a62ae;
+  --color-lilas-800: #4e3d7a;
+  --color-salvia-50: #f2f6ef;  /* aprovado: verde-sálvia de alga */
+  --color-salvia-100: #e2ecdb;
+  --color-salvia-200: #c5d8b8;
+  --color-salvia-600: #5e7f4e;
+  --color-salvia-800: #3a5530;
+  --color-coral-50: #fcf2ef;   /* rejeitado: coral terroso */
+  --color-coral-100: #f7e0d9;
+  --color-coral-200: #edc2b5;
+  --color-coral-600: #b0583f;
+  --color-coral-800: #7c3826;
+  --color-seixo-50: #f6f4f0;   /* cancelado: cinza quente de seixo */
+  --color-seixo-100: #ece8e1;
+  --color-seixo-200: #d9d2c6;
+  --color-seixo-600: #7d7466;
+  --color-seixo-800: #544d42;
 }
 
 body {
-  @apply bg-surface font-sans text-navy antialiased;
+  @apply bg-slate-50 font-sans text-slate-900 antialiased;
 }
 
-/* Títulos e botões em Fredoka (arredondada), texto corrido em Nunito */
-h1, h2, h3, h4, button, .font-display {
-  font-family: var(--font-display);
-  font-weight: 600;
-}
-h1, h2 {
-  letter-spacing: 0.01em;
+h1, h2, h3 {
+  letter-spacing: -0.01em;
 }
 
-/* Fundo do mar: gradiente do azul-marinho ao roxo profundo */
-.bg-deep {
-  background: radial-gradient(120% 90% at 15% 0%, #1a3e5c 0%, transparent 55%), linear-gradient(160deg, #0a2545 0%, #1b1d55 55%, #2d1a63 100%);
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(1rem); }
+  to { opacity: 1; transform: translateY(0); }
 }
+.fade-up { animation: fade-up 0.5s ease-out both; }
 
-@keyframes sway {
-  0%, 100% { transform: rotate(-3deg); }
-  50% { transform: rotate(3deg); }
+/* Onda deslizando (mesma animação do site do Aquário: wave-drift, 12s) */
+@keyframes wave-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
-.sway { transform-origin: bottom center; animation: sway 6s ease-in-out infinite; }
+.wave-drift { animation: wave-drift 12s linear infinite; will-change: transform; }
 
-@keyframes bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+/* Bolhas saindo do selo de status: sobem um pouco e somem */
+@keyframes bubble {
+  0% { transform: translate(0, 4px) scale(0.5); opacity: 0; }
+  20% { opacity: 0.9; }
+  100% { transform: translate(var(--dx, 0), -22px) scale(1); opacity: 0; }
 }
-.bob { animation: bob 5s ease-in-out infinite; }
-
-@keyframes rise {
-  0% { transform: translateY(0); opacity: 0; }
-  15% { opacity: .8; }
-  100% { transform: translateY(-140px); opacity: 0; }
-}
-.rise { animation: rise 7s linear infinite; }
+.bubble { opacity: 0; animation: bubble 3.9s ease-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .sway, .bob, .rise { animation: none; }
+  .fade-up, .wave-drift { animation: none; }
+  .bubble { display: none; }
 }
-
-/* Sublinhado em onda (cor vem do background do elemento) */
-.wave {
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6'%3E%3Cpath d='M0 3 Q3 0 6 3 T12 3' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x 0 0 / 12px 6px;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6'%3E%3Cpath d='M0 3 Q3 0 6 3 T12 3' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x 0 0 / 12px 6px;
-}
-@keyframes wave-flow {
-  to { -webkit-mask-position: 12px 0; mask-position: 12px 0; }
-}
-.group:hover .wave { animation: wave-flow 0.6s linear infinite; }
-
-@keyframes wiggle {
-  0%, 100% { transform: rotate(0); }
-  25% { transform: rotate(-6deg); }
-  75% { transform: rotate(6deg); }
-}
-.group:hover .wiggle { animation: wiggle 0.5s ease-in-out 2; }

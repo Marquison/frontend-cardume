@@ -28,12 +28,12 @@ export const isSafeUrl = (v: string) => {
   }
 }
 
-// Cor por tipo de evento (paleta do logo)
+// Cor por tipo de evento (tons de azul da identidade do Aquário)
 export const CATEGORY_COLOR: Record<string, { bg: string; text: string }> = {
-  Palestra: { bg: 'bg-brand', text: 'text-brand-dark' },
-  Minicurso: { bg: 'bg-teal', text: 'text-teal' },
-  Workshop: { bg: 'bg-purple', text: 'text-purple' },
-  Maratona: { bg: 'bg-ocean', text: 'text-ocean' },
-  Reunião: { bg: 'bg-purple-dark', text: 'text-purple-dark' },
-  Outro: { bg: 'bg-slate-400', text: 'text-slate-600' },
+  Palestra: { bg: 'bg-aquario', text: 'text-aquario' },
+  Minicurso: { bg: 'bg-sky-600', text: 'text-sky-700' },
+  Workshop: { bg: 'bg-cyan-700', text: 'text-cyan-700' },
+  Maratona: { bg: 'bg-blue-600', text: 'text-blue-700' },
+  Reunião: { bg: 'bg-aquario-light', text: 'text-aquario-light' },
+  Outro: { bg: 'bg-slate-500', text: 'text-slate-600' },
 }

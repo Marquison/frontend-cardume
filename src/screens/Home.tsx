@@ -3,8 +3,8 @@ import { useStore, isEnded } from '../store'
 import { CATEGORIES } from '../types'
 import { EventCard } from '../components/EventCard'
 import { Button, Empty, inputCls } from '../components/ui'
-import { Bubbles, Seaweed } from '../components/Brand'
-import { Angel, LongFish, Puffer } from '../components/Mascots'
+import { Fish, Waves } from '../components/Brand'
+import { Puffer } from '../components/Mascots'
 import { toDateInput } from '../utils'
 
 export function Home() {
@@ -38,26 +38,24 @@ export function Home() {
 
   return (
     <>
-      <section className="bg-deep relative -mx-6 -mt-14 mb-14 overflow-hidden px-8 pb-16 pt-14 text-white sm:mx-0 sm:mt-0 sm:rounded-2xl sm:px-12">
-        <div className="relative z-10 max-w-lg">
-          <p className="text-sm font-semibold text-lavender">Centro de Informática · UFPB</p>
-          <h1 className="mt-2 text-5xl font-semibold">Eventos do CI</h1>
-          <p className="mt-4 text-slate-300">Palestras, minicursos e maratonas dos grupos do CI, todos em um só lugar.</p>
-          <div className="mt-6 flex gap-6 text-sm">
-            <span>
-              <strong className="font-display text-2xl text-brand">{events.filter((e) => e.status === 'aprovado' && !isEnded(e)).length}</strong> próximos
+      <section className="relative -mx-6 -mt-12 mb-12 overflow-hidden bg-aquario text-white sm:mx-0 sm:mt-0 sm:rounded-t-xl">
+        <span className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-sky-300/10" aria-hidden />
+        <span className="pointer-events-none absolute bottom-6 right-40 h-28 w-28 rounded-full bg-sky-200/10" aria-hidden />
+        <Fish className="pointer-events-none absolute right-10 top-1/2 hidden h-40 w-56 -translate-y-1/2 opacity-15 md:block" color="#c8e6fa" />
+        <div className="relative z-10 max-w-xl px-8 pb-20 pt-12 sm:px-12">
+          <p className="text-sm font-semibold uppercase tracking-wider text-sky-200">Cardume · Centro de Informática</p>
+          <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Eventos do CI</h1>
+          <p className="mt-4 leading-relaxed text-sky-100">Palestras, minicursos e maratonas dos grupos do CI, todos em um só lugar.</p>
+          <div className="mt-6 flex flex-wrap gap-3 text-sm text-sky-100">
+            <span className="rounded-lg border border-white/15 bg-white/10 px-4 py-2">
+              <strong className="mr-1 text-xl font-semibold text-white">{events.filter((e) => e.status === 'aprovado' && !isEnded(e)).length}</strong> próximos
             </span>
-            <span>
-              <strong className="font-display text-2xl text-lavender">{groups.length}</strong> grupos
+            <span className="rounded-lg border border-white/15 bg-white/10 px-4 py-2">
+              <strong className="mr-1 text-xl font-semibold text-white">{groups.length}</strong> grupos
             </span>
           </div>
         </div>
-        <Puffer className="bob absolute right-[34%] top-10 hidden w-24 lg:block" />
-        <Angel className="bob absolute right-[8%] top-8 hidden w-28 md:block [animation-delay:-2s]" />
-        <LongFish className="bob absolute bottom-10 right-[16%] hidden w-44 md:block [animation-delay:-1s]" />
-        <Bubbles />
-        <Seaweed className="absolute -bottom-2 right-0 w-28" flip />
-        <Seaweed className="absolute -bottom-2 left-[42%] hidden w-24 lg:block" />
+        <Waves className="absolute inset-x-0 -bottom-px h-10 text-slate-50" />
       </section>
 
       <form
@@ -69,7 +67,7 @@ export function Home() {
       >
         <input className={`${inputCls} flex-1`} placeholder="Nome do evento" value={draft} onChange={(e) => setDraft(e.target.value)} aria-label="Buscar" />
         <Button type="submit" variant="secondary">
-          BUSCAR
+          Buscar
         </Button>
         <Button type="button" onClick={() => go({ name: 'form' })}>
           + Novo evento
@@ -77,7 +75,7 @@ export function Home() {
       </form>
 
       <div className="mb-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_auto] lg:items-center">
-        <label className="flex items-center gap-3 whitespace-nowrap font-sans text-sm font-semibold text-slate-500">
+        <label className="flex items-center gap-3 whitespace-nowrap text-sm font-medium text-slate-600">
           A partir de
           <input className={inputCls} type="date" value={date} onChange={(e) => setDate(e.target.value)} aria-label="Data" />
         </label>
@@ -96,16 +94,16 @@ export function Home() {
           ))}
         </select>
         <Button variant="ghost" onClick={clear} disabled={!hasFilter}>
-          REMOVER FILTROS
+          Remover filtros
         </Button>
       </div>
 
-      <div className="mb-8 flex gap-2 border-b-2 border-slate-200">
+      <div className="mb-8 flex gap-2 border-b border-slate-200">
         {(['proximos', 'encerrados'] as const).map((t) => (
           <button
             key={t}
             onClick={() => setTab(t)}
-            className={`-mb-px border-b-2 px-4 py-2 text-sm font-semibold transition ${tab === t ? 'border-purple text-purple-dark' : 'border-transparent text-slate-500 hover:text-navy'}`}
+            className={`-mb-px border-b-2 px-4 py-2 text-sm font-medium transition-colors ${tab === t ? 'border-aquario-light text-aquario' : 'border-transparent text-slate-500 hover:text-slate-900'}`}
           >
             {t === 'proximos' ? 'Próximos' : 'Encerrados'}
           </button>

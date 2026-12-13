@@ -22,18 +22,18 @@ export function Groups() {
         {groups.map((g) => {
           const available = USERS.filter((u) => !g.managerIds.includes(u.id))
           return (
-            <Card key={g.id} className="bg-white">
-              <p className="text-xs font-bold uppercase tracking-wider text-brand-dark">{g.kind}</p>
-              <h3 className="text-lg font-bold">{g.name}</h3>
+            <Card key={g.id}>
+              <p className="text-xs font-semibold uppercase tracking-wider text-aquario-light">{g.kind}</p>
+              <h3 className="text-lg font-semibold text-slate-900">{g.name}</h3>
               <ul className="mt-3 space-y-2">
                 {g.managerIds.length === 0 && <li className="text-sm text-slate-500">Nenhum gestor vinculado.</li>}
                 {g.managerIds.map((id) => {
                   const u = USERS.find((x) => x.id === id)
                   return (
-                    <li key={id} className="flex items-center justify-between rounded bg-surface px-3 py-2 text-sm">
+                    <li key={id} className="flex items-center justify-between rounded-md border border-slate-100 bg-slate-50 px-3 py-2 text-sm">
                       <span>{u?.name}</span>
                       <button
-                        className="text-xs font-semibold text-red-600 hover:underline"
+                        className="text-xs font-medium text-red-600 hover:underline"
                         onClick={() => {
                           removeManager(g.id, id)
                           notify('Gestor desvinculado.')
