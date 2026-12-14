@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { useStore, isEnded } from '../store'
 import { CATEGORY_COLOR, fmtTime, toDateInput } from '../utils'
 import type { CardumeEvent } from '../types'
-import { Modal } from '../components/ui'
+import { Button, Modal } from '../components/ui'
 import { Waves } from '../components/Brand'
 import { Angel, LongFish, Puffer } from '../components/Mascots'
 
@@ -16,7 +16,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
 export function Calendar() {
-  const { events, groups, go, screen } = useStore()
+  const { events, groups, go, screen, user } = useStore()
   const [today] = useState(() => new Date()) // fixado ao abrir a tela
   const todayKey = toDateInput(today.toISOString())
   const [month, setMonth] = useState(() => new Date(today.getFullYear(), today.getMonth(), 1))
@@ -104,7 +104,18 @@ export function Calendar() {
                   {d}
                 </span>
               )
-              if (!has) return <div key={k} className={base}>{number}</div>
+              // Dia sem evento também abre o modal, com estado vazio (RI-021; achado do P3 no VAL-004)
+              if (!has)
+                return (
+                  <button
+                    key={k}
+                    onClick={() => setOpenDay(k)}
+                    aria-label={`${d} de ${monthName}: nenhum evento`}
+                    className={`transition-colors hover:border-aquario-foam focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aquario ${base}`}
+                  >
+                    {number}
+                  </button>
+                )
 
               const Sticker = STICKERS[(Math.imul(d, 0x9e3779b1) >>> 0) % STICKERS.length] // embaralha os personagens entre os dias
               return (
@@ -138,9 +149,21 @@ export function Calendar() {
       {/* Escondido enquanto o detalhe de um evento está aberto; reaparece ao fechar o detalhe */}
       {openDay && screen.name !== 'detail' && (
         <Modal title={dayTitle} onClose={() => setOpenDay(null)}>
+          {dayEvents.length === 0 && (
+            <div className="py-4 text-center">
+              <p className="text-sm text-slate-600">Nenhum evento neste dia.</p>
+              {user?.role !== 'visitante' && openDay >= todayKey && (
+                <Button className="mt-4" onClick={() => go({ name: 'form' })}>
+                  + Propor um evento
+                </Button>
+              )}
+            </div>
+          )}
+          {dayEvents.length > 0 && (
           <p className="-mt-2 mb-4 text-sm text-slate-500">
             {dayEvents.length} {dayEvents.length === 1 ? 'evento' : 'eventos'} neste dia
           </p>
+          )}
           <ul className="max-h-[60vh] space-y-2 overflow-y-auto">
             {dayEvents.map((e) => {
               const ended = isEnded(e)

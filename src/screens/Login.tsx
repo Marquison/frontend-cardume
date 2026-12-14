@@ -1,6 +1,6 @@
 import { useStore } from '../store'
 import { Circles, Logo } from '../components/Brand'
-import { Dev, LongFish, Puffer } from '../components/Mascots'
+import { Angel, Dev, LongFish, Puffer } from '../components/Mascots'
 
 /**
  * Seleção de perfil para a apresentação do protótipo.
@@ -10,6 +10,14 @@ import { Dev, LongFish, Puffer } from '../components/Mascots'
 
 // Personas do post-it de stakeholders do Marco II
 const PERSONAS = [
+  {
+    id: 'u-visitante',
+    role: 'Visitante',
+    who: 'sem login',
+    quote: 'Só quero ver os eventos, sem entrar.',
+    Mascot: Angel,
+    fit: 'h-12 w-12 object-contain',
+  },
   {
     id: 'u-aluno',
     role: 'Aluno',

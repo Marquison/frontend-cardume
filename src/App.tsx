@@ -18,8 +18,9 @@ function Router() {
   const base = screen.name === 'detail' ? underlay : screen
   const role = user.role
   const view =
-    base.name === 'moderation' && role !== 'aluno' ? <Moderation /> // RBAC (RNF02)
+    base.name === 'moderation' && (role === 'gestor' || role === 'admin') ? <Moderation /> // RBAC (RNF02)
     : base.name === 'groups' && role === 'admin' ? <Groups />
+    : role === 'visitante' && ['form', 'mine', 'preferences'].includes(base.name) ? <Home /> // ações exigem login do Aquário
     : base.name === 'form' ? <EventForm key={base.id ?? 'new'} id={base.id} />
     : base.name === 'calendar' ? <Calendar />
     : base.name === 'mine' ? <Mine />
