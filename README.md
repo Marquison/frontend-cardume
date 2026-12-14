@@ -19,6 +19,7 @@ No sistema real o Cardume é uma aba do Aquário e o usuário já chega autentic
 
 | Perfil | O que pode fazer |
 |---|---|
+| Visitante (sem login) | consultar vitrine, calendário, detalhes, encerrados e link de inscrição (DEC-001); não marca interesse nem propõe eventos |
 | Aluno (Raimundo) | ver eventos, marcar interesse, enviar propostas, acompanhar o status |
 | Gestor do grupo (Wesley) | tudo do aluno + moderar propostas da CortechX e da TAIL |
 | Admin do Aquário | tudo + cadastrar grupos e vincular gestores |

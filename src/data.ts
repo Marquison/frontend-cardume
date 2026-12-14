@@ -8,6 +8,7 @@ const at = (offsetDays: number, hour: number, minutes = 0) => {
 }
 
 export const USERS: User[] = [
+  { id: 'u-visitante', name: 'Visitante', email: '', role: 'visitante' }, // consulta pública sem login (DEC-001)
   { id: 'u-aluno', name: 'Raimundo', email: 'raimundo@academico.ufpb.br', role: 'aluno' },
   { id: 'u-gestor', name: 'Wesley Vieira', email: 'wesley@academico.ufpb.br', role: 'gestor' },
   { id: 'u-admin', name: 'Admin Aquário', email: 'admin@aquarioufpb.com', role: 'admin' },

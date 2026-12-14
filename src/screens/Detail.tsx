@@ -14,7 +14,8 @@ export function Detail({ id }: { id: string }) {
   const group = groups.find((g) => g.id === e.groupId)
   const ended = isEnded(e)
   const interested = interests.has(e.id)
-  const canInterest = e.status === 'aprovado' && !ended
+  const isVisitor = user?.role === 'visitante'
+  const canInterest = e.status === 'aprovado' && !ended && !isVisitor
   const isManager = isManagerOf(e.groupId)
   const isAuthor = user?.id === e.authorId
   const canEdit = (isManager || isAuthor) && e.status !== 'cancelado' && !ended
@@ -95,7 +96,11 @@ export function Detail({ id }: { id: string }) {
                 </Button>
               )}
             </div>
-            {!canInterest && <p className="text-xs text-slate-500">Interesse disponível apenas para eventos aprovados e não encerrados.</p>}
+            {!canInterest && (
+              <p className="text-xs text-slate-500">
+                {isVisitor ? 'Entre com sua conta do Aquário para marcar interesse.' : 'Interesse disponível apenas para eventos aprovados e não encerrados.'}
+              </p>
+            )}
           </div>
         </div>
       </div>

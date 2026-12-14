@@ -4,7 +4,7 @@ export const CATEGORIES: Category[] = ['Palestra', 'Minicurso', 'Workshop', 'Mar
 
 export type EventStatus = 'pendente' | 'aprovado' | 'rejeitado' | 'cancelado'
 
-export type Role = 'aluno' | 'gestor' | 'admin'
+export type Role = 'visitante' | 'aluno' | 'gestor' | 'admin'
 
 export interface Group {
   id: string

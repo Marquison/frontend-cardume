@@ -17,7 +17,7 @@ export function Toasts() {
   )
 }
 
-const ROLE_LABEL = { aluno: 'Aluno', gestor: 'Gestor', admin: 'Admin' } as const
+const ROLE_LABEL = { visitante: 'Sem login', aluno: 'Aluno', gestor: 'Gestor', admin: 'Admin' } as const
 
 export function Layout({ children }: { children: ReactNode }) {
   const { user, screen, underlay, go, logout, events, groups } = useStore()
@@ -27,12 +27,13 @@ export function Layout({ children }: { children: ReactNode }) {
   const pendingCount = events.filter(
     (e) => e.status === 'pendente' && (user.role === 'admin' || groups.find((g) => g.id === e.groupId)?.managerIds.includes(user.id)),
   ).length
-  const isManager = user.role !== 'aluno'
+  const isManager = user.role === 'gestor' || user.role === 'admin'
+  const isVisitor = user.role === 'visitante'
 
   const allLinks: { label: string; to: Screen; show: boolean; badge?: number }[] = [
     { label: 'Eventos', to: { name: 'home' }, show: true },
     { label: 'Calendário', to: { name: 'calendar' }, show: true },
-    { label: 'Meus eventos', to: { name: 'mine' }, show: true },
+    { label: 'Meus eventos', to: { name: 'mine' }, show: !isVisitor },
     { label: 'Moderação', to: { name: 'moderation' }, show: isManager, badge: pendingCount },
     { label: 'Grupos', to: { name: 'groups' }, show: user.role === 'admin' },
   ]
@@ -65,6 +66,7 @@ export function Layout({ children }: { children: ReactNode }) {
               <p className="text-sm font-medium">{user.name}</p>
               <p className="text-xs text-slate-500">{ROLE_LABEL[user.role]}</p>
             </div>
+            {!isVisitor && (
             <button
               onClick={() => go({ name: 'preferences' })}
               aria-label="Notificações"
@@ -73,6 +75,7 @@ export function Layout({ children }: { children: ReactNode }) {
             >
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0" /></svg>
             </button>
+            )}
             <button onClick={logout} title="Voltar à escolha de perfil da demonstração" className="whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100">
               Trocar<span className="hidden sm:inline"> perfil</span>
             </button>

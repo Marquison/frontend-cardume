@@ -8,7 +8,7 @@ import { Puffer } from '../components/Mascots'
 import { toDateInput } from '../utils'
 
 export function Home() {
-  const { events, groups, go } = useStore()
+  const { events, groups, go, user } = useStore()
   const [tab, setTab] = useState<'proximos' | 'encerrados'>('proximos')
   const [draft, setDraft] = useState('')
   const [q, setQ] = useState('')
@@ -69,9 +69,11 @@ export function Home() {
         <Button type="submit" variant="secondary">
           Buscar
         </Button>
-        <Button type="button" onClick={() => go({ name: 'form' })}>
-          + Novo evento
-        </Button>
+        {user?.role !== 'visitante' && (
+          <Button type="button" onClick={() => go({ name: 'form' })}>
+            + Novo evento
+          </Button>
+        )}
       </form>
 
       <div className="mb-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_auto] lg:items-center">
